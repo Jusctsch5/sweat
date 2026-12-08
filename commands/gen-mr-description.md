@@ -54,6 +54,7 @@ Deferred/Declined:
 
 - The first line is the title, with no "Title:" label. Derive it from the commit messages. Start it with exactly one ticket prefix, the MR's main ticket, then " - " (e.g. `PROJ-998 - ...`). Never list several prefixes in the title.
 - Other tickets go in the change groups and the summary.
+- If the repository uses a ticket tracker and you cannot find the ticket, ask the user for it. Never write a placeholder prefix and never leave the prefix out. Only in a repository that has no tracker at all, the title is the summary alone and the group headings carry no ticket.
 - The change bullets follow the title directly, with no heading; it is implied they are the changes.
 - Label the testing section with a plain "Testing:" line, not a markdown heading, with plain "Integration:" and "Unit:" sub-labels, in that order. Omit a sub-label only if that kind of testing was not done, and say so in the other. There is no notes section.
 - Put a blank line after every label line (Summary:, Changes:, Testing:, Integration:, Unit:, Code review:, Fixed:, Deferred/Declined:) and between sections. GitLab renders the description as markdown and joins consecutive non-list lines into one paragraph, so "Testing:" followed directly by "Integration:" shows as "Testing: Integration:". A line followed directly by "- " bullets is fine; a commit-title group heading may sit directly above its bullets.

@@ -28,6 +28,7 @@ Closes <Jira prefix>
 - The change bullets follow the title directly, with no heading; it is implied they are the changes.
 - Label the testing section with a plain "Testing:" line, not a markdown heading. There is no notes section.
 - End with a "Closes" line for the ticket (e.g. `Closes PROJ-998`).
+- If the repository uses a ticket tracker and you cannot find the ticket, ask the user for it. Never write a placeholder prefix and never leave the prefix out. Only in a repository that has no tracker at all, the subject is the summary alone and there is no "Closes" line.
 - One commit covers one ticket. If the change spans several tickets, say so and suggest splitting it.
 - Each change bullet should be a complete thought, not a file-level diff summary. "Add logrotate config for syslog on storage nodes to prevent disk fill" is good. "Modified Dockerfile" is not.
 - The Testing section should reflect what was actually done or what can realistically be done. Do not invent test steps for things that can only be validated on hardware unless you know the hardware test was performed.
