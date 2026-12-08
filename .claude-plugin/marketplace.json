@@ -1,0 +1,13 @@
+{
+  "name": "sweat",
+  "owner": {
+    "name": "John Schumacher"
+  },
+  "plugins": [
+    {
+      "name": "sweat",
+      "source": "./",
+      "description": "SWE-AI-Toolkit: skills, commands, and MCP servers for software engineering work"
+    }
+  ]
+}

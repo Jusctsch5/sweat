@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Print the user-level TODO list kept by /sweat:todo-add, numbered as /sweat:todo-list numbers it.
+# Prints nothing when the list is missing or empty, so it is quiet in a login shell.
+#
+# Usage: sweat-todos [-d] [-q]
+#   -d   also print each entry's description
+#   -q   print nothing, exit 0 if there are entries and 1 if not
+
+file="${SWEAT_TODOS_FILE:-$HOME/.claude/sweat-todos.md}"
+desc=0
+quiet=0
+for arg in "$@"; do
+    case "$arg" in
+        -d|--desc) desc=1 ;;
+        -q) quiet=1 ;;
+        *) echo "usage: sweat-todos [-d] [-q]" >&2; exit 2 ;;
+    esac
+done
+
+lines=()
+[[ -s "$file" ]] && mapfile -t lines < "$file"
+
+count=0
+for line in "${lines[@]}"; do
+    [[ "$line" == "- "* ]] && (( count++ ))
+done
+
+if (( quiet )); then
+    (( count ))
+    exit
+fi
+(( count )) || exit 0
+
+echo "TODO ($count):"
+n=0
+for line in "${lines[@]}"; do
+    if [[ "$line" == "- "* ]]; then
+        printf '%3d. %s\n' "$((++n))" "${line#- }"
+    elif (( desc && n )) && [[ "$line" == "  "* ]]; then
+        printf '       %s\n' "${line#  }"
+    fi
+done

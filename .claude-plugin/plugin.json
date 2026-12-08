@@ -1,0 +1,8 @@
+{
+  "name": "sweat",
+  "description": "SWE-AI-Toolkit: skills, commands, and MCP servers for software engineering work",
+  "version": "0.1.0",
+  "author": {
+    "name": "John Schumacher"
+  }
+}
